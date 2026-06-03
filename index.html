@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Web Text Editor</title>
+
+    <!-- 1. Include Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-gray-100 font-sans">
+
+    <div class="container mx-auto mt-10 p-4 main-container">
+        <!-- Header -->
+        <div class="mb-4">
+            <h1 class="text-3xl font-bold text-gray-800">Advanced Web Text Editor</h1>
+        </div>
+        <p class="text-gray-600 mb-6">AI suggestions, find/replace, text utilities, and more.</p>
+
+        <!-- Main Editor -->
+        <div class="bg-white rounded-lg shadow-md p-6">
+            <div class="highlight-container">
+                <div id="highlights"></div>
+                <textarea id="smart-textarea" spellcheck="false"
+                    class="w-full h-64 p-4 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-300 resize-none bg-transparent text-gray-900"
+                    placeholder="Start typing... AI suggestions will appear below." autofocus></textarea>
+            </div>
+            <div id="stats-footer" class="text-sm text-gray-500 pt-3 flex justify-end space-x-4">
+                <span>Words: <strong id="word-count">0</strong></span>
+                <span>Characters: <strong id="char-count">0</strong></span>
+                <span>Reading Time: <strong id="read-time">0 min</strong></span>
+            </div>
+        </div>
+
+        <!-- Text Actions & Find/Replace Bar -->
+        <div class="my-4 p-4 bg-white rounded-lg shadow-md space-y-4">
+            <div class="flex items-center flex-wrap gap-3">
+                <span class="text-sm font-bold text-gray-600 mr-2">Actions:</span>
+                <button id="uppercase-btn" class="action-btn">UPPERCASE</button>
+                <button id="lowercase-btn" class="action-btn">lowercase</button>
+                <button id="sentencecase-btn" class="action-btn">Sentence case</button>
+                <button id="read-aloud-btn" class="action-btn bg-blue-100 text-blue-700 hover:bg-blue-200">Read
+                    Aloud</button>
+                <button id="clear-btn" class="action-btn bg-red-100 text-red-700 hover:bg-red-200">Clear</button>
+            </div>
+            <div class="flex items-center flex-wrap gap-3 border-t border-gray-200 pt-4">
+                <span class="text-sm font-bold text-gray-600 mr-2">Find & Replace:</span>
+                <input type="text" id="find-input" placeholder="Find"
+                    class="px-2 py-1 text-sm border border-gray-300 rounded-md bg-gray-50 focus:ring-1 focus:ring-blue-500">
+                <input type="text" id="replace-input" placeholder="Replace with"
+                    class="px-2 py-1 text-sm border border-gray-300 rounded-md bg-gray-50 focus:ring-1 focus:ring-blue-500">
+                <button id="replace-btn" class="action-btn">Replace</button>
+                <button id="replace-all-btn" class="action-btn">Replace All</button>
+            </div>
+        </div>
+
+        <!-- Suggestions Container -->
+        <div>
+            <div class="flex justify-between items-center mb-2">
+                <h3 class="text-xl font-semibold text-gray-700">Suggestions</h3>
+                <button id="copy-btn"
+                    class="px-4 py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 transition duration-200">Copy</button>
+            </div>
+            <div id="suggestions-list" class="bg-white rounded-lg shadow-md min-h-[50px] text-gray-600 overflow-hidden">
+                <div class="p-4">AI suggestions will appear here.</div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
